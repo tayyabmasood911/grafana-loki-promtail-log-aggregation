@@ -18,7 +18,7 @@
 
 ## :memo: Executive Summary
 
-**Grafana Loki & Promtail Log Aggregation** is a high-efficiency, production-grade observability stack engineered for hyper-scale log ingestion. Unlike traditional inverted-index search architectures, Grafana Loki indexes only metadata labels and stores compressed raw log streams, resulting in **up to 80% lower infrastructure storage footprint** while maintaining sub-second query speeds with LogQL.
+**Grafana Loki & Promtail Log Aggregation** is a reference observability stack for centralized log ingestion and querying. Unlike inverted-index search engines, Grafana Loki indexes metadata labels and stores compressed raw log streams for querying with LogQL.
 
 Key operational outcomes:
 - **Cost Efficiency:** Indexes labels rather than text contents, drastically shrinking memory consumption and eliminating index cluster bloat.
@@ -91,15 +91,17 @@ Key operational outcomes:
 |   `-- images/          # White-theme architectural blueprints and vector diagrams
 |       |-- architecture.svg
 |       `-- architecture-white.jpg
+|-- grafana/
+|   `-- provisioning/    # Auto-provisioned Loki datasource and starter dashboard JSON
+|-- k8s/                 # Kubernetes ConfigMap, StatefulSet, Service, and DaemonSet manifests
 |-- rules/               # Loki Ruler alerting and recording rules
 |   `-- loki-alerts.yaml
-|-- scripts/             # Operational validation and health check tooling
-|-- tests/               # Component integrity and validation test suites
+|-- tests/               # Component integrity and YAML/JSON validation test suites
 |-- .gitattributes       # Linguist configuration ensuring accurate YAML language detection
-|-- docker-compose.yml   # Production-ready local development and deployment stack
+|-- docker-compose.yml   # Local development stack (Loki, Promtail, Grafana)
 |-- LICENSE              # MIT Open Source License
-|-- loki-config.yaml     # Production Loki server, TSDB index, limits, and compactor configuration
-|-- Makefile             # Operational targets for formatting, linting, and testing
+|-- loki-config.yaml     # Loki server, TSDB index, limits, and compactor configuration
+|-- Makefile             # Operational targets for validation, linting, and testing
 |-- promtail-config.yaml # Promtail log collectors, pipeline stages, and scrape targets
 |-- README.md            # Enterprise architectural documentation
 `-- SECURITY.md          # Vulnerability disclosure and security policy
